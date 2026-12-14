@@ -11,6 +11,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
 header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 header h1{font-size:22px;margin:0;font-weight:650}
+a.home{align-self:center;color:var(--acc);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}a.home:hover{text-decoration:underline}
 .sp{flex:1}
 button,a.btn{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 13px;text-decoration:none;display:inline-block}
 button:hover,a.btn:hover{border-color:var(--acc)}
@@ -45,6 +46,7 @@ h3{font-size:20px;margin:0 0 6px}
 </head>
 <body>
 <header>
+  <a class="home" id="bHome" href="index.html">← Home</a>
   <h1 id="hTitle"></h1>
   <span class="sp"></span>
   <button id="bCram"></button>
@@ -58,11 +60,11 @@ h3{font-size:20px;margin:0 0 6px}
 <script>
 const G = JSON.parse(document.getElementById('guide').textContent).sort((a,b)=>a.day-b.day);
 const T = {
-  en:{title:'AI in Action: Quick Study Guide', cram:'Cram sheet', day:d=>d===0?'Setup':'Day '+d, big:'The big idea',
+  en:{title:'AI in Action: Quick Study Guide', home:'← Home', cram:'Cram sheet', day:d=>d===0?'Setup':'Day '+d, big:'The big idea',
       rem:'Must remember', trap:'Easy to mix up', quiz:'Quiz me on this day', prev:'← Previous', next:'Next →',
       cramT:'Cram sheet: every must-remember fact', cramH:'All the "must remember" lines from every day on one page. Ctrl+P prints it.',
       quizFile:'AIA_MCQ_Practice.html', read:'~3 min read'},
-  vi:{title:'AI in Action: Học nhanh', cram:'Tóm tắt cấp tốc', day:d=>d===0?'Cài đặt':'Ngày '+d, big:'Ý chính',
+  vi:{title:'AI in Action: Học nhanh', home:'← Trang chủ', cram:'Tóm tắt cấp tốc', day:d=>d===0?'Cài đặt':'Ngày '+d, big:'Ý chính',
       rem:'Phải nhớ', trap:'Dễ nhầm', quiz:'Làm trắc nghiệm ngày này', prev:'← Trước', next:'Sau →',
       cramT:'Tóm tắt cấp tốc: mọi điều phải nhớ', cramH:'Tất cả mục "Phải nhớ" của mọi ngày trên một trang. Ctrl+P để in.',
       quizFile:'AIA_MCQ_Practice_VI.html', read:'đọc ~3 phút'}
@@ -79,7 +81,7 @@ function save(){ localStorage.setItem('aia-study', JSON.stringify({lang, day:cur
 function render(){
   const t = T[lang];
   document.documentElement.lang = lang; document.title = t.title;
-  $('hTitle').textContent = t.title; $('bCram').textContent = t.cram;
+  $('hTitle').textContent = t.title; $('bHome').textContent = t.home; $('bCram').textContent = t.cram;
   $('bEN').classList.toggle('on', lang==='en'); $('bVI').classList.toggle('on', lang==='vi');
   $('bCram').classList.toggle('on', cur==='cram');
   $('dayNav').innerHTML = G.map(g => `<button data-d="${g.day}" class="${g.day===cur?'on':''}">${t.day(g.day)}<small>${esc(tx(g.title))}</small></button>`).join('');
